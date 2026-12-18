@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tp-web
+  namespace: argocd            # toujours "argocd" : c'est là qu'Argo CD cherche ses Applications
+spec:
+  project: default
+  source:                      # D'OÙ viennent les manifests
+    repoURL: https://github.com/babaissandiaye20/tp-argocd.git
+    targetRevision: main       # la branche surveillée
+    path: app                  # le dossier qui contient deployment.yaml et service.yaml
+  destination:                 # OÙ les déployer
+    server: https://kubernetes.default.svc   # le cluster où tourne Argo CD
+    namespace: tp-argocd
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true   # crée le namespace tp-argocd s'il n'existe pas
